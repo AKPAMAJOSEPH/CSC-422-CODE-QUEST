@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a1d">
+<meta name="description" content="CodeQuest — learn HTML & CSS by writing real code in a fantasy RPG adventure.">
+<!-- iOS standalone (home-screen app) support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CodeQuest">
+<title>CodeQuest — Realm of the Cascade</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="stars"></div>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="crest">⚔️</div>
+      <div>
+        <h1>CodeQuest</h1>
+        <small>Realm of the Cascade</small>
+      </div>
+    </div>
+    <div class="hud-spacer"></div>
+    <div class="xpwrap">
+      <div class="xprow"><b id="heroLevel">Lv 1 — Apprentice</b><span id="xpText">0 / 100 XP</span></div>
+      <div class="xpbar"><div class="xpfill" id="xpFill"></div></div>
+    </div>
+    <div class="stat coins"><span class="ico">🪙</span><b id="coins">0</b></div>
+    <div class="stat" title="Hint Scrolls"><span class="ico">📜</span><b id="bHint">0</b></div>
+    <div class="stat" title="Reveal Runes"><span class="ico">🔮</span><b id="bReveal">0</b></div>
+    <button class="btn" id="mapBtn">🗺️ Map</button>
+    <button class="btn" id="invBtn">🎒 Hero</button>
+    <button class="btn gold" id="shopBtn">🏪 Shop</button>
+  </header>
+
+  <main>
+    <!-- QUEST PANEL -->
+    <section class="panel quest">
+      <div class="ph"><span class="tag" id="actTag">Act I</span><span class="lvlno" id="qLvlNo">Quest 1 / 12</span></div>
+      <div class="scroll-y" style="flex:1">
+        <h2 id="qTitle">—</h2>
+        <div class="story" id="qStory">—</div>
+        <div class="task">
+          <div class="lab">Thy Task</div>
+          <p id="qTask">—</p>
+          <div class="reward-chips" id="qReward"></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="hintBtn">📜 Hint</button>
+          <button class="btn" id="revealBtn">🔮 Reveal</button>
+        </div>
+        <div class="hintbox" id="hintBox"></div>
+      </div>
+      <div class="hero-card">
+        <div class="avatar" id="avatar"></div>
+        <div class="hero-meta">
+          <div class="nm" id="heroName">Hero</div>
+          <div class="gear" id="heroGear"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY PANEL -->
+    <section class="panel play">
+      <div class="ph"><span class="tag">The Spellforge</span><span class="lvlno">write code · cast · conquer</span></div>
+      <div class="play-body">
+        <div class="codecol">
+          <div class="editor-head">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span>spell.code</span>
+            <span class="lang" id="langTag">CSS</span>
+          </div>
+          <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">Living Rune — Preview</div>
+          <iframe id="preview" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="verdict" id="verdict">Write your spell, then cast it.</div>
+        <button class="btn" id="resetBtn">↺ Reset</button>
+        <button class="cast" id="castBtn">✨ Cast Spell</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MAP -->
+<div class="overlay" id="mapModal"><div class="modal">
+  <div class="mh"><h3>🗺️ Quest Map</h3><button class="x" data-close>✕</button></div>
+  <div class="mbody"><div class="acts" id="mapActs"></div></div>
+</div></div>
+
+<!-- INVENTORY -->
+<div class="overlay" id="invModal"><div class="modal">
+  <div class="mh"><h3>🎒 Hero's Armory</h3><button class="x" data-close>✕</button></div>
+  <div class="mbody">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:18px">
+      <div class="avatar" style="width:120px;height:144px" id="invAvatar"></div>
+      <div>
+        <div style="font-family:var(--display);font-size:18px" id="invName">Hero</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:4px">Equip thy finest enchanted gear. Items glow when worn.</div>
+      </div>
+    </div>
+    <div class="seg" id="invSeg"></div>
+    <div class="grid-items" id="invGrid"></div>
+  </div>
+</div></div>
+
+<!-- SHOP -->
+<div class="overlay" id="shopModal"><div class="modal">
+  <div class="mh"><h3>🏪 The Wandering Merchant</h3><button class="x" data-close>✕</button></div>
+  <div class="mbody">
+    <p style="color:var(--muted);margin-top:0">"Coin for power, traveler. Boosters, blades and bewitched robes — all yours, for a price."</p>
+    <div class="seg" id="shopSeg"></div>
+    <div class="grid-items" id="shopGrid"></div>
+  </div>
+</div></div>
+
+<!-- POPUP (loot / levelup / victory) -->
+<div class="overlay" id="popModal"><div class="pop" id="popInner"></div></div>
+
+<!-- INTRO -->
+<div class="overlay show" id="intro"><div class="modal">
+  <div class="mbody">
+    <div class="intro-crest">🧙</div>
+    <h2>CodeQuest</h2>
+    <p>The Realm of the Cascade has fallen to <i>Chaos Markup</i>. Only a coder-mage can restore order — one quest, one spell of <b>HTML</b> &amp; <b>CSS</b> at a time. Solve the riddles, earn coins and XP, and forge legendary robes, weapons and crowns for your hero.</p>
+    <input class="namein" id="nameInput" maxlength="14" placeholder="Name thy hero…">
+    <div style="margin-top:18px"><button class="cast" id="beginBtn">⚔️ Begin the Quest</button></div>
+  </div>
+</div></div>
+
+<div id="toasts"></div>
+<div id="confetti"></div>
+
+<!-- Game scripts: data first (globals), then engine -->
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<!-- PWA service worker (enables offline + install). Registers only over http/https. -->
+<script>
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
